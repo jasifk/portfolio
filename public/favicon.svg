@@ -3,7 +3,12 @@
     xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
     <style>
     path {
-      fill: #00f0ff;
+      fill: #C2410C;
+    }
+    @media (prefers-color-scheme: dark) {
+      path {
+        fill: #FB923C;
+      }
     }
     </style>
     <g id="surface1">

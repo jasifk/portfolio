@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
@@ -25,6 +26,28 @@ const socials = [
   { label: "X", href: siteConfig.links.x },
 ]
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+}
+
+// Structured data so search engines can show a rich result for the person
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  image: `${siteConfig.url}/profile-pic.jpg`,
+  jobTitle: "Backend Tech Lead",
+  worksFor: { "@type": "Organization", name: "Winmore", url: "https://winmore.io" },
+  address: {
+    "@type": "PostalAddress",
+    addressRegion: "Kerala",
+    addressCountry: "IN",
+  },
+  sameAs: [siteConfig.links.linkedIn, siteConfig.links.github, siteConfig.links.x],
+  knowsAbout: ["Node.js", "TypeScript", "AWS", "PostgreSQL", "Microservices"],
+}
+
 // Flip to true to show the "Open to select projects" status in the hero
 const SHOW_AVAILABILITY = false
 
@@ -35,6 +58,11 @@ function rise(delayMs: number) {
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
+
       {/* ===== HERO ===== */}
       <section className="py-20 sm:pb-24 sm:pt-28">
         <div className="animate-rise flex items-center gap-3" style={rise(0)}>

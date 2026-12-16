@@ -4,6 +4,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 
+import { siteConfig } from "@/config/site"
 import { getProject, projects, type ArchitectureLayer } from "@/config/work"
 
 type Params = Promise<{ slug: string }>
@@ -20,7 +21,34 @@ export async function generateMetadata({
   const { slug } = await params
   const project = getProject(slug)
   if (!project) return {}
-  return { title: project.name, description: project.summary }
+
+  const title = `${project.name} case study`
+  const url = `/work/${project.slug}`
+  const image = `/api/og?${new URLSearchParams({
+    title: project.name,
+    subtitle: project.summary,
+  })}`
+
+  return {
+    title,
+    description: project.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      siteName: siteConfig.name,
+      title: `${title} · ${siteConfig.name}`,
+      description: project.summary,
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} · ${siteConfig.name}`,
+      description: project.summary,
+      images: [image],
+      creator: siteConfig.xHandle,
+    },
+  }
 }
 
 function Architecture({
