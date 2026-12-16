@@ -1,17 +1,18 @@
 import { SiteConfig } from "@/types"
 
 export const siteConfig: SiteConfig = {
-  name: "jasif.me",
-  title: "Jasif Shameem - Full-Stack Engineer & Tech Lead",
+  name: "Jasif Shameem",
+  title: "Jasif Shameem · Backend Tech Lead",
   description:
-    "Jasif Shameem - Full-stack developer and tech lead with 7+ years of experience in Node.js, React, and cloud technologies. Building scalable web and mobile applications.",
-  ogDescription: "7+ years of experience designing, building, and deploying scalable web and mobile applications with Node.js, React, and cloud technologies.",
+    "Backend tech lead at Winmore, building the systems behind global logistics pricing. 7+ years of Node.js, TypeScript and AWS, based in Kerala, India.",
+  ogDescription:
+    "Backend tech lead building the systems behind global logistics pricing. Case studies from Winmore and WhipFlip.",
   url: "https://jasif.me",
-  ogImage: "",
   links: {
     linkedIn: "https://www.linkedin.com/in/jasifk",
     github: "https://github.com/jasifk",
     email: "jasifkolangath@gmail.com",
     x: "https://x.com/devjasif",
   },
+  xHandle: "@devjasif",
 }

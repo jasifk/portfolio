@@ -1,12 +1,15 @@
-import { Inter as FontSans } from "next/font/google"
-import { Space_Grotesk as FontHeading } from "next/font/google"
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import type { Metadata, Viewport } from "next"
+import {
+  Geist as FontSans,
+  Geist_Mono as FontMono,
+  Instrument_Serif as FontSerif,
+} from "next/font/google"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 import "@/styles/globals.css"
 import { siteConfig } from "@/config/site"
-import { absoluteUrl, cn } from "@/lib/utils"
+import { cn } from "@/lib/utils"
 import { Analytics } from "@/components/analytics"
-import { Toaster } from "@/components/ui/toaster"
 import { Providers } from "./providers"
 
 const fontSans = FontSans({
@@ -15,9 +18,17 @@ const fontSans = FontSans({
   display: "swap",
 })
 
-const fontHeading = FontHeading({
+const fontMono = FontMono({
   subsets: ["latin"],
-  variable: "--font-heading",
+  variable: "--font-mono",
+  display: "swap",
+})
+
+const fontSerif = FontSerif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 })
 
@@ -25,73 +36,68 @@ interface RootLayoutProps {
   children: React.ReactNode
 }
 
-export const metadata = {
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s | ${siteConfig.title}`,
+    template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
   keywords: [
-    "Portfolio",
-    "Personal",
-    "Fullstack engineer",
-    "NextJS",
-    "ExpressJS",
-    "jasif",
-    "Nodejs",
-    "React",
-    "tailwind",
-    "front-end",
-    "back-end",
-    "Tech Lead",
+    "Jasif Shameem",
+    "Backend Tech Lead",
     "Backend Engineer",
+    "Full-Stack Engineer",
+    "Node.js",
+    "TypeScript",
+    "AWS",
+    "PostgreSQL",
+    "Logistics software",
     "Kerala",
     "India",
   ],
-  authors: [
-    {
-      name: "jasif",
-      url: "https://jasif.me",
-    },
-  ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
   referrer: "origin-when-cross-origin",
-  creator: "jasif",
+  formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
+    url: "/",
+    siteName: siteConfig.name,
     title: siteConfig.title,
     description: siteConfig.ogDescription,
-    siteName: siteConfig.name,
     images: [
       {
-        url: absoluteUrl("/api/og"),
+        url: "/api/og",
         width: 1200,
         height: 630,
-        alt: siteConfig.name,
+        alt: `${siteConfig.name}: Backend tech lead building the systems behind global logistics pricing`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
+    title: siteConfig.title,
     description: siteConfig.ogDescription,
-    images: [`${siteConfig.url}/api/og`],
-    creator: "@jasifk",
+    images: ["/api/og"],
+    creator: siteConfig.xHandle,
   },
   icons: {
-    icon: { url: "/favicon.svg", type: "image/svg" },
-    shortcut: { url: "/favicon.svg", type: "image/svg" },
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
+  manifest: "/site.webmanifest",
   robots: {
-    index: false,
+    index: true,
     follow: true,
-    nocache: true,
     googleBot: {
       index: true,
-      follow: false,
-      noimageindex: true,
+      follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -99,22 +105,31 @@ export const metadata = {
   },
 }
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAFAF9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E0D0C" },
+  ],
+  colorScheme: "light dark",
+}
+
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn(
         "font-sans antialiased",
         fontSans.variable,
-        fontHeading.variable
+        fontMono.variable,
+        fontSerif.variable
       )}
     >
-      <body className="bg-cyber-bg font-sans text-cyber-text antialiased">
+      <body className="bg-canvas font-sans text-ink antialiased">
         <Providers>
           {children}
           <Analytics />
           <SpeedInsights />
-          <Toaster />
         </Providers>
       </body>
     </html>

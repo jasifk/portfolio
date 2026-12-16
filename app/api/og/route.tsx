@@ -2,7 +2,25 @@ import { ImageResponse } from "@vercel/og"
 
 export const runtime = "edge"
 
-export async function GET() {
+// Matches the site's light theme tokens in styles/globals.css
+const canvas = "#FAFAF9"
+const ink = "#1C1917"
+const muted = "#716C67"
+const line = "#E7E5E4"
+const accent = "#C2410C"
+
+const clip = (value: string | null, max: number) =>
+  value ? value.slice(0, max) : null
+
+/**
+ * GET /api/og                         → home card
+ * GET /api/og?title=X&subtitle=Y      → case study card
+ */
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url)
+  const title = clip(searchParams.get("title"), 60)
+  const subtitle = clip(searchParams.get("subtitle"), 140)
+
   return new ImageResponse(
     (
       <div
@@ -11,127 +29,79 @@ export async function GET() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "flex-start",
-          justifyContent: "center",
-          background: "#030014",
-          padding: "60px 80px",
-          position: "relative",
-          fontFamily: "sans-serif",
+          justifyContent: "space-between",
+          background: canvas,
+          padding: "72px 88px",
         }}
       >
-        {/* Radial background glows */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(ellipse at 15% 60%, rgba(0,240,255,0.07) 0%, transparent 55%), radial-gradient(ellipse at 85% 40%, rgba(124,58,237,0.07) 0%, transparent 55%)",
-            display: "flex",
-          }}
-        />
-
-        {/* Top accent line */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "2px",
-            background:
-              "linear-gradient(90deg, transparent 0%, #00f0ff 30%, #7c3aed 70%, transparent 100%)",
-            display: "flex",
-          }}
-        />
-
-        {/* Mono label */}
-        <div
-          style={{
-            fontSize: "15px",
-            color: "#00f0ff",
-            letterSpacing: "5px",
-            marginBottom: "20px",
-            display: "flex",
-          }}
-        >
-          {"// portfolio"}
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 26, color: ink, display: "flex" }}>
+            Jasif Shameem
+          </div>
+          <div style={{ fontSize: 22, color: muted, display: "flex" }}>
+            {title ? "Case study" : "Tech Lead at Winmore"}
+          </div>
         </div>
 
-        {/* Name */}
-        <div
-          style={{
-            fontSize: "76px",
-            fontWeight: 800,
-            color: "#e2e8f0",
-            lineHeight: 1.05,
-            marginBottom: "14px",
-            display: "flex",
-          }}
-        >
-          Jasif Shameem
-        </div>
-
-        {/* Role */}
-        <div
-          style={{
-            fontSize: "28px",
-            color: "#64748b",
-            marginBottom: "44px",
-            display: "flex",
-          }}
-        >
-          Tech Lead · Full-Stack Engineer · 7+ Years
-        </div>
-
-        {/* Tech pills */}
-        <div style={{ display: "flex", gap: "10px" }}>
-          {["Node.js", "TypeScript", "React", "AWS", "PostgreSQL"].map(
-            (tech) => (
+        {title ? (
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div
+              style={{
+                fontSize: 92,
+                lineHeight: 1,
+                letterSpacing: "-3px",
+                color: ink,
+                display: "flex",
+              }}
+            >
+              {title}
+              <span style={{ color: accent }}>.</span>
+            </div>
+            {subtitle && (
               <div
-                key={tech}
                 style={{
-                  background: "rgba(0,240,255,0.07)",
-                  border: "1px solid rgba(0,240,255,0.2)",
-                  color: "#00f0ff",
-                  padding: "7px 18px",
-                  borderRadius: "9999px",
-                  fontSize: "17px",
+                  marginTop: 24,
+                  fontSize: 32,
+                  lineHeight: 1.35,
+                  color: muted,
+                  maxWidth: 940,
                   display: "flex",
                 }}
               >
-                {tech}
+                {subtitle}
               </div>
-            )
-          )}
-        </div>
+            )}
+          </div>
+        ) : (
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              fontSize: 68,
+              lineHeight: 1.1,
+              letterSpacing: "-2px",
+              color: ink,
+              maxWidth: 960,
+            }}
+          >
+            Backend tech lead building the systems behind&nbsp;
+            <span style={{ color: accent }}>global logistics pricing.</span>
+          </div>
+        )}
 
-        {/* Domain */}
         <div
           style={{
-            position: "absolute",
-            bottom: "48px",
-            right: "80px",
-            fontSize: "18px",
-            color: "#334155",
             display: "flex",
+            justifyContent: "space-between",
+            borderTop: `1px solid ${line}`,
+            paddingTop: 24,
+            fontSize: 20,
+            color: muted,
           }}
         >
-          jasif.me
+          <span>Node.js · TypeScript · AWS · PostgreSQL</span>
+          <span>jasif.me</span>
         </div>
-
-        {/* Bottom accent line */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            width: "40%",
-            height: "1px",
-            background:
-              "linear-gradient(90deg, transparent, rgba(124,58,237,0.4))",
-            display: "flex",
-          }}
-        />
       </div>
     ),
     { width: 1200, height: 630 }
