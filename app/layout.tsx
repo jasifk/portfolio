@@ -1,12 +1,14 @@
-import { Inter as FontSans } from "next/font/google"
-import { Space_Grotesk as FontHeading } from "next/font/google"
-import { SpeedInsights } from '@vercel/speed-insights/next';
+import {
+  Geist as FontSans,
+  Geist_Mono as FontMono,
+  Instrument_Serif as FontSerif,
+} from "next/font/google"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 import "@/styles/globals.css"
 import { siteConfig } from "@/config/site"
 import { absoluteUrl, cn } from "@/lib/utils"
 import { Analytics } from "@/components/analytics"
-import { Toaster } from "@/components/ui/toaster"
 import { Providers } from "./providers"
 
 const fontSans = FontSans({
@@ -15,9 +17,17 @@ const fontSans = FontSans({
   display: "swap",
 })
 
-const fontHeading = FontHeading({
+const fontMono = FontMono({
   subsets: ["latin"],
-  variable: "--font-heading",
+  variable: "--font-mono",
+  display: "swap",
+})
+
+const fontSerif = FontSerif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 })
 
@@ -85,13 +95,11 @@ export const metadata = {
     apple: "/apple-touch-icon.png",
   },
   robots: {
-    index: false,
+    index: true,
     follow: true,
-    nocache: true,
     googleBot: {
       index: true,
-      follow: false,
-      noimageindex: true,
+      follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -103,18 +111,19 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn(
         "font-sans antialiased",
         fontSans.variable,
-        fontHeading.variable
+        fontMono.variable,
+        fontSerif.variable
       )}
     >
-      <body className="bg-cyber-bg font-sans text-cyber-text antialiased">
+      <body className="bg-canvas font-sans text-ink antialiased">
         <Providers>
           {children}
           <Analytics />
           <SpeedInsights />
-          <Toaster />
         </Providers>
       </body>
     </html>
