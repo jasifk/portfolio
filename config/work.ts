@@ -10,6 +10,9 @@ export type Project = {
   role: string
   team?: string
   link: string
+  /** ISO dates, used in the sitemap and structured data */
+  published: string
+  updated: string
   image: string
   imageAlt: string
   stack: string[]
@@ -29,6 +32,8 @@ export const projects: Project[] = [
       "AI-native platform for freight buying and selling: pricing, tenders and RFPs for forwarders, brokers and carriers.",
     role: "Tech Lead",
     link: "https://winmore.io",
+    published: "2026-12-16",
+    updated: "2026-12-29",
     image: "/winmore-app.png",
     imageAlt: "Winmore tender management dashboard",
     stack: [
@@ -74,6 +79,8 @@ export const projects: Project[] = [
     role: "Architect & full-stack engineer",
     team: "2 engineers",
     link: "https://whipflip.com",
+    published: "2026-12-16",
+    updated: "2026-12-29",
     image: "/whipflip-com.png",
     imageAlt: "WhipFlip vehicle valuation landing page",
     stack: [

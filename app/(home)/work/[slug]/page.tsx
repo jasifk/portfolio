@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 
 import { siteConfig } from "@/config/site"
 import { getProject, projects, type ArchitectureLayer } from "@/config/work"
+import { caseStudyJsonLd } from "@/lib/structured-data"
+import { JsonLd } from "@/components/json-ld"
 
 type Params = Promise<{ slug: string }>
 
@@ -111,6 +113,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
   return (
     <article className="pb-20 pt-16 sm:pt-20">
+      <JsonLd data={caseStudyJsonLd(project)} />
       <Link
         href="/#work"
         className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
