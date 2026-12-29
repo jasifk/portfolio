@@ -1,78 +1,57 @@
-# next-template
+# jasif.me
 
-A Next.js 13 template for building apps with Radix UI and Tailwind CSS.
+Personal site of Jasif Shameem, backend tech lead. It has a short intro and case studies of the systems I've built.
 
-## Features
+**Live at [www.jasif.me](https://www.jasif.me)**
 
-- Radix UI Primitives
-- Tailwind CSS
-- Fonts with `@next/font`
-- Icons from [Lucide](https://lucide.dev)
-- Dark mode with `next-themes`
-- Automatic import sorting with `@ianvs/prettier-plugin-sort-imports`
+[![Home page of jasif.me](.github/screenshot.png)](https://www.jasif.me)
 
-## Tailwind CSS Features
+## Built with
 
-- Class merging with `taiwind-merge`
-- Animation with `tailwindcss-animate`
-- Conditional classes with `clsx`
-- Variants with `class-variance-authority`
-- Automatic class sorting with `eslint-plugin-tailwindcss`
+- [Next.js 15](https://nextjs.org) (App Router) and React 19
+- TypeScript
+- Tailwind CSS, with light and dark themes
+- Geist, Geist Mono and Instrument Serif
+- Hosted on Vercel
 
-## Import Sort
+## Run it locally
 
-The starter comes with `@ianvs/prettier-plugin-sort-imports` for automatically sort your imports.
+You need Node.js 22 or newer and [pnpm](https://pnpm.io) 9.
 
-### Input
-
-```tsx
-import * as React from "react"
-import Link from "next/link"
-
-import { siteConfig } from "@/config/site"
-import { buttonVariants } from "@/components/ui/button"
-import "@/styles/globals.css"
-import { twMerge } from "tailwind-merge"
-
-import { NavItem } from "@/types"
-import { cn } from "@/lib/utils"
+```bash
+pnpm install
+pnpm dev
 ```
 
-### Output
+Then open [localhost:3000](http://localhost:3000). No environment variables are needed.
 
-```tsx
-import * as React from "react"
-// React is always first.
-import Link from "next/link"
-// Followed by next modules.
-import { twMerge } from "tailwind-merge"
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm preview` | Build for production and serve it locally |
+| `pnpm typecheck` | Check types |
+| `pnpm lint` | Run ESLint |
+| `pnpm format:write` | Format with Prettier |
 
-// Followed by third-party modules
-// Space
-import "@/styles/globals.css"
-// styles
-import { NavItem } from "@/types"
-// types
-import { siteConfig } from "@/config/site"
-// config
-import { cn } from "@/lib/utils"
-// lib
-import { buttonVariants } from "@/components/ui/button"
+## Where things are
 
-// components
-```
+| Path | Contents |
+| --- | --- |
+| `config/site.ts` | Name, titles, descriptions, site URL and social links |
+| `config/work.ts` | Case study content |
+| `app/(home)` | Home page and the `/work/[slug]` case study pages |
+| `app/api/og` | Generates the link preview images |
+| `app/sitemap.ts` | Generates the sitemap |
+| `lib/structured-data.ts` | Schema.org data for search engines |
+| `styles/globals.css` | Theme colors for light and dark mode |
 
-### Class Merging
+## Add a case study
 
-The `cn` util handles conditional classes and class merging.
+1. Put a screenshot in `public/`.
+2. Add an entry to `projects` in `config/work.ts`.
 
-### Input
+The page, link preview image, structured data and sitemap entry are all generated from that entry. When you change content later, update its `updated` date so search engines see the change. The home page's date is in `config/site.ts`.
 
-```ts
-cn("px-2 bg-slate-100 py-2 bg-slate-200")
-// Outputs `p-2 bg-slate-200`
-```
+## Credits
 
-## License
-
-Licensed under the [MIT license](https://github.com/shadcn/ui/blob/main/LICENSE.md).
+Started from the [shadcn/ui Next.js template](https://github.com/shadcn-ui/next-template) (MIT).
