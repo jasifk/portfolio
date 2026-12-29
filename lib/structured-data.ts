@@ -7,6 +7,9 @@ const { url, name } = siteConfig
 const personId = `${url}/#person`
 const websiteId = `${url}/#website`
 
+// Google wants a full date-time with timezone here, not just a date (IST)
+const toDateTime = (date: string) => `${date}T00:00:00+05:30`
+
 const person = {
   "@type": "Person",
   "@id": personId,
@@ -54,7 +57,7 @@ export function homeJsonLd() {
         url,
         name: siteConfig.title,
         isPartOf: { "@id": websiteId },
-        dateModified: siteConfig.updated,
+        dateModified: toDateTime(siteConfig.updated),
         mainEntity: { "@id": personId },
       },
       person,
@@ -76,8 +79,8 @@ export function caseStudyJsonLd(project: Project) {
         headline: `${project.name} case study`,
         description: project.summary,
         image: `${url}${project.image}`,
-        datePublished: project.published,
-        dateModified: project.updated,
+        datePublished: toDateTime(project.published),
+        dateModified: toDateTime(project.updated),
         author: { "@id": personId },
         publisher: { "@id": personId },
         isPartOf: { "@id": websiteId },
