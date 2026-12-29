@@ -49,11 +49,11 @@ export const projects: Project[] = [
     challenge:
       "Freight pricing is high-stakes and messy: a single tender spans many lanes, carriers and currencies, and the work is full of manual handoffs. Winmore set out to bring pricing, contracts and execution onto one platform, which needed a backend that could handle data-heavy processing reliably and stay maintainable as the product grew.",
     approach:
-      "I architected a microservices platform: Express.js APIs for the core domains (users, spaces, records) running on EKS, with long-running processing pushed to AWS Lambda through SNS and SQS. I now lead development of RateAI, a pricing feature for bid management.",
+      "I architected a microservices platform: Express.js services split by business domain and running on EKS, with long-running processing pushed to AWS Lambda through SNS and SQS. I now lead development of RateAI, a pricing feature for bid management.",
     outcome:
       "Three years in, forwarders, brokers and carriers use Winmore to run freight buying and selling end to end, from pricing to tenders. I'm currently re-architecting currency handling to support complex international pricing.",
     highlights: [
-      "Microservices split by domain: users, spaces, records",
+      "Microservices split by business domain",
       "Event-driven background processing on Lambda",
       "Leading RateAI, a pricing feature for bid management",
       "Re-architecting multi-currency pricing",
@@ -62,7 +62,7 @@ export const projects: Project[] = [
       { label: "Clients", items: ["Web app"] },
       {
         label: "API services · EKS",
-        items: ["Users", "Spaces", "Records"],
+        items: ["Express.js: domain services"],
       },
       { label: "Messaging", items: ["SNS", "SQS"] },
       { label: "Workers", items: ["Lambda: long-running jobs"] },
