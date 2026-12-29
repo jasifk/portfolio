@@ -5,6 +5,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react"
 
 import { siteConfig } from "@/config/site"
 import { projects } from "@/config/work"
+import { homeJsonLd } from "@/lib/structured-data"
+import { JsonLd } from "@/components/json-ld"
 
 const stats = [
   { value: "7+", label: "Years building" },
@@ -30,24 +32,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 }
 
-// Structured data so search engines can show a rich result for the person
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  image: `${siteConfig.url}/profile-pic.jpg`,
-  jobTitle: "Backend Tech Lead",
-  worksFor: { "@type": "Organization", name: "Winmore", url: "https://winmore.io" },
-  address: {
-    "@type": "PostalAddress",
-    addressRegion: "Kerala",
-    addressCountry: "IN",
-  },
-  sameAs: [siteConfig.links.linkedIn, siteConfig.links.github, siteConfig.links.x],
-  knowsAbout: ["Node.js", "TypeScript", "AWS", "PostgreSQL", "Microservices"],
-}
-
 // Flip to true to show the "Open to select projects" status in the hero
 const SHOW_AVAILABILITY = false
 
@@ -58,10 +42,7 @@ function rise(delayMs: number) {
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
+      <JsonLd data={homeJsonLd()} />
 
       {/* ===== HERO ===== */}
       <section className="py-20 sm:pb-24 sm:pt-28">
@@ -75,12 +56,12 @@ export default function HomePage() {
             className="size-11 rounded-full object-cover object-top grayscale-[20%]"
           />
           <div className="leading-tight">
-            <p className="text-sm font-medium">Jasif Shameem</p>
+            <h1 className="text-sm font-medium">{siteConfig.name}</h1>
             <p className="text-sm text-muted">Tech Lead at Winmore</p>
           </div>
         </div>
 
-        <h1
+        <p
           className="animate-rise mt-10 text-balance text-[2.375rem] font-medium leading-[1.08] tracking-[-0.035em] sm:text-[3.25rem]"
           style={rise(80)}
         >
@@ -88,7 +69,7 @@ export default function HomePage() {
           <span className="font-serif font-normal italic tracking-[-0.01em] text-accent">
             global logistics pricing.
           </span>
-        </h1>
+        </p>
 
         <p
           className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-muted"
